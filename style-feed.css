@@ -1,0 +1,95 @@
+/* ---- feed styles ---- */
+.feed-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr 300px;
+  gap: 20px;
+  align-items: start;
+  margin: 18px 0;
+}
+
+/* sidebars */
+.sidebar .card { padding:12px; border-radius:12px; }
+.sidebar.left .profile-card {
+  display:flex; gap:12px; align-items:center; padding:12px;
+}
+.avatar {
+  width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(180deg,#6d28d9,#8b5cf6); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:20px;
+  box-shadow: 0 6px 14px rgba(16,24,40,0.06);
+}
+.avatar.small { width:40px; height:40px; font-size:14px; }
+
+/* nav */
+.nav-list { display:flex; flex-direction:column; gap:8px; padding:12px; }
+.nav-item {
+  display:block; padding:10px 12px; border-radius:8px; text-decoration:none; color:#0f172a;
+}
+.nav-item:hover { background:#f8fafc; }
+
+/* main feed */
+.main { min-width:0; } 
+
+.composer textarea {
+  width:100%; padding:12px; border-radius:10px; resize:vertical; border:1px solid #e6e9ef;
+  font-size:14px; background:#fff;
+}
+.composer .composer-actions { display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+
+/* posts */
+.post { padding:14px; border-radius:12px; margin-bottom:14px; }
+.post-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.post-body p { margin:0; line-height:1.5; color:#0f172a; }
+.post-image img { width:100%; border-radius:10px; display:block; }
+
+/* footer */
+.post-foot { display:flex; justify-content:space-between; align-items:center; margin-top:10px; color:#6b7280; }
+
+/* right sidebar widgets */
+.profile-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+.profile-list li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6px 0; }
+
+/* small helpers */
+.strong { font-weight:700; }
+.card { background:#fff; padding:14px; border-radius:12px; box-shadow: 0 10px 30px rgba(2,6,23,0.04); }
+.text-muted { color:#6b7280; }
+
+/* buttons (small overrides) */
+.btn-sm { padding:6px 10px; border-radius:8px; }
+.btn-ghost { background:transparent; border:1px solid #f1f5f9; color:#374151; }
+.btn-primary { background: linear-gradient(180deg,#4f46e5,#4338ca); color:#fff; }
+
+/* responsiveness */
+@media (max-width: 1000px) {
+  .feed-layout { grid-template-columns: 200px 1fr; }
+  .sidebar.right { display:none; }
+}
+@media (max-width: 720px) {
+  .feed-layout { grid-template-columns: 1fr; gap:12px; }
+  .sidebar.left { order:2; }
+  .main { order:1; }
+  .composer textarea { min-height:80px; }
+}
+
+
+/* Full-width layout */
+.page-wrapper {
+    width: 100%;
+    margin: 0;
+    padding: 0 20px;
+}
+
+/* Allow feed to span entire screen */
+.feed-layout {
+    max-width: 1600px; 
+    margin: 20px auto;
+}
+
+/* Increase spacing for large monitors */
+@media (min-width: 1500px) {
+    .feed-layout {
+        grid-template-columns: 280px 1fr 350px;
+        gap: 30px;
+    }
+}
